@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Site de CykozR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --bg:#0f1220;
+    --card:#1a1e33;
+    --accent:#6c7cff;
+    --text:#ffffff;
+    --muted:#a0a3c4;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#0f1220,#0b0d18);
+    color:var(--text);
+    min-height:100vh;
+}
+
+/* HEADER */
+header{
+    min-height:100vh;
+    padding:80px 20px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+header h1{
+    font-size:clamp(2rem,6vw,3.5rem);
+    margin-bottom:15px;
+}
+
+header p{
+    color:var(--muted);
+    font-size:1.05rem;
+    max-width:600px;
+    margin:0 auto;
+}
+
+.btn{
+    display:inline-block;
+    margin:35px auto 0;
+    padding:15px 40px;
+    border-radius:40px;
+    background:var(--accent);
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(108,124,255,.4);
+}
+
+/* SECTIONS */
+section{
+    padding:60px 20px;
+}
+
+/* MOBILE FIRST : 1 colonne */
+.cards{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.card{
+    background:var(--card);
+    border-radius:18px;
+    padding:28px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h2{
+    margin-bottom:10px;
+    font-size:1.3rem;
+}
+
+.card p{
+    color:var(--muted);
+    line-height:1.6;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:40px 20px;
+    color:var(--muted);
+    font-size:.9rem;
+}
+
+/* FADE IN */
+.fade{
+    opacity:0;
+    transform:translateY(20px);
+    transition:.6s ease;
+}
+
+.fade.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* TABLET */
+@media (min-width:768px){
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+        gap:25px;
+    }
+}
+
+/* PC */
+@media (min-width:1024px){
+    .cards{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    header h1{
+        font-size:3.5rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="fade">
+    <h1>Site de CykozR</h1>
+    <p>Un design propre, moderne et efficace, aussi bien sur mobile que sur PC.</p>
+    <a href="#content" class="btn">Découvrir</a>
+</header>
+
+<section id="content">
+    <div class="cards">
+        <div class="card fade">
+            <h2>Design</h2>
+            <p>Minimal, élégant et agréable à lire sur tous les écrans.</p>
+        </div>
+
+        <div class="card fade">
+            <h2>Rapide</h2>
+            <p>Aucun framework, aucun chargement inutile.</p>
+        </div>
+
+        <div class="card fade">
+            <h2>Responsive</h2>
+            <p>S’adapte automatiquement au mobile, tablette et PC.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 — Site de CykozR
+</footer>
+
+<script>
+const elements = document.querySelectorAll(".fade");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add("visible");
+        }
+    });
+},{ threshold:0.2 });
+
+elements.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
